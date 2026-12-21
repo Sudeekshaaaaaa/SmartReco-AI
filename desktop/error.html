@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;"
+    />
+    <title>SmartReco AI – Startup Error</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: #ffffff;
+        background:
+          radial-gradient(circle at 82% 18%, rgba(220, 53, 69, 0.2), transparent 36%),
+          linear-gradient(145deg, #1f3558 0%, #14213d 65%, #0e182d 100%);
+      }
+
+      .error-card {
+        width: min(560px, 92vw);
+        padding: 36px;
+        border-radius: 20px;
+        background: rgba(14, 24, 45, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 24px 60px rgba(6, 12, 24, 0.5);
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .header img {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: rgba(220, 53, 69, 0.22);
+        color: #ffb3ba;
+        border: 1px solid rgba(220, 53, 69, 0.45);
+        margin-bottom: 6px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 700;
+      }
+
+      #status-message {
+        margin: 0 0 14px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .details-box {
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(8, 14, 27, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12px;
+        line-height: 1.45;
+        color: #dbe4f3;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 160px;
+        overflow-y: auto;
+        margin-bottom: 14px;
+      }
+
+      .log-hint {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.65);
+        margin-bottom: 22px;
+        word-break: break-all;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.15s ease, opacity 0.15s ease;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      .btn-primary {
+        background: #16a36a;
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: #118254;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="error-card">
+      <div class="header">
+        <img src="./assets/icon.png" alt="SmartReco AI" />
+        <div>
+          <div class="badge">Backend Startup Issue</div>
+          <h1>Unable to start SmartReco AI service</h1>
+        </div>
+      </div>
+      <p id="status-message">
+        The local recommendation backend did not respond in time. Your database and user data remain safe.
+      </p>
+      <div class="details-box" id="error-detail">Checking backend diagnostics...</div>
+      <div class="log-hint">
+        Log file: <span id="log-path">Loading...</span>
+      </div>
+      <div class="actions">
+        <button id="retry-btn" class="btn-primary" type="button">Retry Startup</button>
+        <button id="logs-btn" class="btn-secondary" type="button">Open Logs Folder</button>
+      </div>
+    </main>
+    <script src="./shell-ui.js"></script>
+  </body>
+</html>

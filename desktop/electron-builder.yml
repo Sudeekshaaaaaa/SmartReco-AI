@@ -1,0 +1,47 @@
+appId: com.smartreco.ai.desktop
+productName: SmartReco AI
+copyright: Copyright © 2026 SmartReco AI
+directories:
+  output: ../packaging/installer
+  buildResources: assets
+electronDist: node_modules/electron/dist
+files:
+  - main.js
+  - preload.js
+  - shell-ui.js
+  - splash.html
+  - error.html
+  - package.json
+  - assets/icon.ico
+  - assets/icon.png
+  - "!assets/seed/**"
+  - "!**/node_modules/*/{README.md,README,readme.md,CHANGELOG.md,LICENSE,*.d.ts}"
+extraResources:
+  - from: ../packaging/dist/smartreco-backend
+    to: backend
+  - from: ../frontend/dist
+    to: frontend/dist
+  - from: assets/seed/smartreco.db
+    to: seed/smartreco.db
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon.ico
+  executableName: SmartReco AI
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: SmartReco AI
+  uninstallDisplayName: SmartReco AI – E-Commerce Recommendation System
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  deleteAppDataOnUninstall: false
+  artifactName: SmartReco-AI-Setup-${version}-x64.${ext}

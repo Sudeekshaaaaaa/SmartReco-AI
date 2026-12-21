@@ -1,0 +1,20 @@
+{
+  "name": "smartreco-ai-desktop",
+  "productName": "SmartReco AI",
+  "version": "2.1.0",
+  "description": "SmartReco AI – Intelligent E-Commerce Product Recommendation System",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:frontend": "cd ../frontend && npm.cmd run build",
+    "build:backend": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/build_backend.ps1",
+    "pack:dir": "electron-builder --config electron-builder.yml --dir",
+    "dist:win": "electron-builder --config electron-builder.yml --win nsis",
+    "build:all": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/build_desktop.ps1"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  }
+}

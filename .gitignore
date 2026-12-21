@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment secrets
+.env
+
+# Machine learning artifacts
+*.pkl
+*.joblib
+
+# IDE
+.vscode/
+.idea/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# MLflow
+mlruns/
+# SmartReco database and backups
+database/*.db
+database/*.db-*
+database/backups/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Local archives and temporary files
+*.zip
+tmp_*
+
+# Environment files
+.env.*
+!.env.example
+
+# Generated Electron installer files
+packaging/installer/win-unpacked/
+
+# Local seed database and generated installer configuration
+desktop/assets/seed/smartreco.db
+packaging/installer/builder-debug.yml
+packaging/installer/builder-effective-config.yaml
+
+desktop/assets/seed/smartreco.db*
+
+# Generated installer and test results
+packaging/installer/*.exe
+packaging/installer/*.blockmap
+frontend/test-results/
+
+# Local frontend backup
+frontend/src/App_backup.tsx
+
+staged-files.txt

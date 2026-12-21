@@ -1,0 +1,35 @@
+# Git & OS
+.git/
+.gitignore
+.DS_Store
+Thumbs.db
+
+# Python / Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment Secrets & Local Databases
+.env
+.env.*
+!.env.example
+database/
+*.db
+*.db-shm
+*.db-wal
+
+# Frontend Artifacts & Dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Scratch / Archives
+*.zip
+*.log
+tmp_*.txt
